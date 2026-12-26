@@ -10,7 +10,7 @@ The service checks running Flatpak IDs and talks to Discord over local IPC. It n
 
 ## Requirements
 
-- Fedora with a systemd user session, Flatpak, Git, GCC and stable Rust with Cargo (edition 2024)
+- Fedora with a systemd user session, Flatpak, Git, GCC and the latest stable Rust and Cargo via [rustup](https://rustup.rs)
 - Android Studio installed as `com.google.AndroidStudio`
 - Discord desktop signed in with activity sharing enabled
 
@@ -29,6 +29,7 @@ Run as your desktop user without sudo.
 ```bash
 git clone https://github.com/raindotdev/android-studio-rpc.git
 cd android-studio-rpc
+rustup update stable
 cargo test --locked
 cargo build --release --locked
 install -Dm755 target/release/studio-rpc "$HOME/.local/bin/studio-rpc"
